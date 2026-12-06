@@ -26,7 +26,7 @@ app.set('views', path.join(__dirname, 'views'));
 // Set up session middleware
 app.use(
     session({
-      secret: "your-secret-key",
+      secret: process.env.SESSION_SECRET || "dev-secret-change-me",
       resave: false,
       saveUninitialized: true,
     })

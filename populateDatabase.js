@@ -1,3 +1,4 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
 const { Country, City } = require('./mongoDB');  // Adjust the path as needed
 const sampleData = require('./sampleData');  // Adjust the path as needed
