@@ -9,8 +9,6 @@ const cors = require("cors");
 const mongoose = require('mongoose');
 const app = express();
 require('dotenv').config();
-//const setupCalculatorRoutes = require('./carbon-calculators');
-//setupCalculatorRoutes(app);
 const port = process.env.PORT || 3000;
 
 // Middleware for parsing form data
@@ -140,19 +138,6 @@ app.get("/hotelSearch", (req, res) => {
 });
 
 // Debug endpoint to see what's in the database
-app.get("/api/hotels/debug", async (req, res) => {
-    try {
-        const allHotels = await Hotel.find({}).limit(20);
-        console.log("Sample hotels:", allHotels); // Debug log
-        res.json({
-            totalCount: await Hotel.countDocuments({}),
-            sampleHotels: allHotels
-        });
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-
 // Update the GET endpoint for hotel search
 app.get("/api/hotels", async (req, res) => {
     const { country, city } = req.query;

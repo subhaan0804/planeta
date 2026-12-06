@@ -1,6 +1,5 @@
 require('dotenv').config();
 const { OpenAI } = require('openai');
-const { encode } = require('gpt-3-encoder');
 
 // Initialize OpenAI client
 const openai = new OpenAI({
